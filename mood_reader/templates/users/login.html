@@ -1,24 +1,25 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вход — Книжный терапевт</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Книжный терапевт — Найди книгу под своё настроение</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="auth-page">
     <!-- Auth Header -->
     <header class="auth-header">
         <div class="container">
-            <a href="index.html" class="logo">
+            <a href="{% url 'main:index' %}" class="logo">
                 <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
                     <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
                 </svg>
                 <span class="logo-text">Книжный терапевт</span>
             </a>
-            <a href="index.html" class="btn btn-ghost btn-small">
+            <a href="{% url 'main:index' %}" class="btn btn-ghost btn-small">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; margin-right: 6px;">
                     <path d="M19 12H5M12 19l-7-7 7-7"/>
                 </svg>
@@ -37,7 +38,7 @@
                     <p class="auth-subtitle">Войдите, чтобы продолжить читать</p>
                 </div>
 
-                <form class="auth-form" onsubmit="handleLogin(event)">
+                <form class="auth-form">
                     <div class="form-group">
                         <label class="form-label">Email</label>
                         <div class="input-wrapper">
@@ -107,86 +108,11 @@
 
                 <p class="auth-footer-text">
                     Нет аккаунта? 
-                    <a href="#" class="form-link" onclick="showRegister(event)">Зарегистрируйтесь</a>
+                    <a href="{% url 'users:register' %}" class="form-link">Зарегистрируйтесь</a>
                 </p>
             </div>
 
             <!-- Register Form (Hidden by default) -->
-            <div class="auth-card hidden" id="registerForm">
-                <div class="auth-card-header">
-                    <h1 class="auth-title">Создать аккаунт</h1>
-                    <p class="auth-subtitle">Присоединяйтесь к сообществу книголюбов</p>
-                </div>
-
-                <form class="auth-form" onsubmit="handleRegister(event)">
-                    <div class="form-group">
-                        <label class="form-label">Имя</label>
-                        <div class="input-wrapper">
-                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                                <circle cx="12" cy="7" r="4"/>
-                            </svg>
-                            <input type="text" class="form-input" placeholder="Ваше имя" required>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Email</label>
-                        <div class="input-wrapper">
-                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                                <path d="M22 6l-10 7L2 6"/>
-                            </svg>
-                            <input type="email" class="form-input" placeholder="your@email.com" required>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Пароль</label>
-                        <div class="input-wrapper">
-                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                            </svg>
-                            <input type="password" class="form-input" placeholder="••••••••" required>
-                            <button type="button" class="btn-toggle-password" onclick="togglePassword(this)">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                    <circle cx="12" cy="12" r="3"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Подтвердите пароль</label>
-                        <div class="input-wrapper">
-                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                            </svg>
-                            <input type="password" class="form-input" placeholder="••••••••" required>
-                        </div>
-                    </div>
-
-                    <div class="form-options">
-                        <label class="checkbox-wrapper">
-                            <input type="checkbox" class="checkbox-input" required>
-                            <span class="checkbox-checkmark"></span>
-                            <span class="checkbox-label">Я согласен с <a href="#" class="form-link">условиями использования</a></span>
-                        </label>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary btn-large btn-full">
-                        Зарегистрироваться
-                    </button>
-                </form>
-
-                <p class="auth-footer-text">
-                    Уже есть аккаунт? 
-                    <a href="#" class="form-link" onclick="showLogin(event)">Войдите</a>
-                </p>
-            </div>
         </div>
     </main>
 
@@ -195,37 +121,5 @@
         <p>Продолжая, вы соглашаетесь с <a href="#">Условиями использования</a> и <a href="#">Политикой конфиденциальности</a></p>
     </footer>
 
-    <script>
-        function togglePassword(btn) {
-            const input = btn.parentElement.querySelector('input');
-            const isPassword = input.type === 'password';
-            input.type = isPassword ? 'text' : 'password';
-            btn.classList.toggle('active', isPassword);
-        }
-
-        function showRegister(e) {
-            e.preventDefault();
-            document.getElementById('loginForm').classList.add('hidden');
-            document.getElementById('registerForm').classList.remove('hidden');
-        }
-
-        function showLogin(e) {
-            e.preventDefault();
-            document.getElementById('registerForm').classList.add('hidden');
-            document.getElementById('loginForm').classList.remove('hidden');
-        }
-
-        function handleLogin(e) {
-            e.preventDefault();
-            // Simulate login
-            window.location.href = 'index.html';
-        }
-
-        function handleRegister(e) {
-            e.preventDefault();
-            // Simulate registration
-            window.location.href = 'index.html';
-        }
-    </script>
 </body>
 </html>
