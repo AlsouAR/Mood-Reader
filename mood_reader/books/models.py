@@ -56,6 +56,7 @@ class Book(models.Model):
         null=True,
         verbose_name="Обложка (файл)"
     )
+    image_url = models.URLField(blank=True, null=True, verbose_name="URL обложки")
     
     # Необязательные поля 
     rating = models.FloatField(null=True, blank=True, verbose_name="Рейтинг")

@@ -25,12 +25,11 @@ class SearchHistory(models.Model):
     user = models.ForeignKey(User,on_delete=models.CASCADE,related_name='search_history',verbose_name="Пользователь")
     mood = models.CharField(max_length=100,verbose_name="Настроение")
     created_at = models.DateTimeField(auto_now_add=True,verbose_name="Дата поиска")
-    # Необязательно: можно хранить список рекомендованных книг (ManyToMany)
     recommended_books = models.ManyToManyField(Book, blank=True, related_name='recommended_in_searches', verbose_name="Рекомендованные книги")
 
     def __str__(self):
         return f"{self.user.username} - {self.mood} ({self.created_at.date()})"
-
+    
     class Meta:
         db_table = 'search_history'
         verbose_name = "Запрос поиска"

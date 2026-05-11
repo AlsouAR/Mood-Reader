@@ -1,0 +1,8 @@
+[
+  {"model": "books.author", "pk": 1, "fields": {"name": "Анна Ли", "slug": "anna-li"}},
+  {"model": "books.author", "pk": 2, "fields": {"name": "Изабелла Грейс", "slug": "izabella-greys"}},
+  {"model": "books.author", "pk": 3, "fields": {"name": "Элеанор Вэнс", "slug": "eleanor-vens"}},
+  {"model": "books.author", "pk": 4, "fields": {"name": "Элара Мунбим", "slug": "elara-munbim"}},
+  {"model": "books.author", "pk": 5, "fields": {"name": "А.Р. Новак", "slug": "a-r-novak"}},
+  {"model": "books.author", "pk": 6, "fields": {"name": "Элеанор Блэквуд", "slug": "eleanor-blekvud"}}
+]

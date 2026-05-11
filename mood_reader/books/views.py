@@ -9,4 +9,4 @@ def results(request):
         'content': 'Результаты поиска',
     }
 
-    return render(request, 'books\\results.html', context)
+    return render(request, 'books/results.html', context)

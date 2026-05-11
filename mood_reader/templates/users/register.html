@@ -4,12 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Книжный терапевт — Найди книгу под своё настроение</title>
+    <title>Регистрация — Книжный терапевт</title>
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="auth-page">
-    <!-- Auth Header -->
     <header class="auth-header">
         <div class="container">
             <a href="{% url 'main:index' %}" class="logo">
@@ -28,49 +27,59 @@
         </div>
     </header>
 
-    <!-- Auth Content -->
     <main class="auth-main">
         <div class="auth-container">
-            <!-- Login Form -->
-
-            <!-- Register Form (Hidden by default) -->
-            <div class="auth-card" id="registerForm">
+            <div class="auth-card">
                 <div class="auth-card-header">
                     <h1 class="auth-title">Создать аккаунт</h1>
                     <p class="auth-subtitle">Присоединяйтесь к сообществу книголюбов</p>
                 </div>
 
-                <form class="auth-form">
+                <form class="auth-form" method="post" action="{% url 'users:register' %}">
+                    {% csrf_token %}
+
+                    <!-- Поле Имя -->
                     <div class="form-group">
-                        <label class="form-label">Имя</label>
+                        <label class="form-label" for="id_first_name">Имя</label>
                         <div class="input-wrapper">
                             <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                                 <circle cx="12" cy="7" r="4"/>
                             </svg>
-                            <input type="text" class="form-input" placeholder="Ваше имя" required>
+                            <input type="text" name="first_name" id="id_first_name" class="form-input" placeholder="Ваше имя"
+                                   value="{{ form.first_name.value|default:'' }}" required>
                         </div>
+                        {% if form.first_name.errors %}
+                            <div class="error-message">{{ form.first_name.errors }}</div>
+                        {% endif %}
                     </div>
 
+                    <!-- Поле Email (username) -->
                     <div class="form-group">
-                        <label class="form-label">Email</label>
+                        <label class="form-label" for="id_username">Email</label>
                         <div class="input-wrapper">
                             <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                                 <path d="M22 6l-10 7L2 6"/>
                             </svg>
-                            <input type="email" class="form-input" placeholder="your@email.com" required>
+                            <input type="email" name="username" id="id_username" class="form-input" placeholder="your@email.com"
+                                   value="{{ form.username.value|default:'' }}" required>
                         </div>
+                        {% if form.username.errors %}
+                            <div class="error-message">{{ form.username.errors }}</div>
+                        {% endif %}
                     </div>
 
+                    <!-- Поле Пароль -->
                     <div class="form-group">
-                        <label class="form-label">Пароль</label>
+                        <label class="form-label" for="id_password1">Пароль</label>
                         <div class="input-wrapper">
                             <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                                 <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                             </svg>
-                            <input type="password" class="form-input" placeholder="••••••••" required>
+                            <input type="password" name="password1" id="id_password1" class="form-input" placeholder="••••••••"
+                                   value="{{ form.password1.value|default:'' }}" required>
                             <button type="button" class="btn-toggle-password" onclick="togglePassword(this)">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
@@ -78,19 +87,28 @@
                                 </svg>
                             </button>
                         </div>
+                        {% if form.password1.errors %}
+                            <div class="error-message">{{ form.password1.errors }}</div>
+                        {% endif %}
                     </div>
 
+                    <!-- Подтверждение пароля -->
                     <div class="form-group">
-                        <label class="form-label">Подтвердите пароль</label>
+                        <label class="form-label" for="id_password2">Подтвердите пароль</label>
                         <div class="input-wrapper">
                             <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                                 <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                             </svg>
-                            <input type="password" class="form-input" placeholder="••••••••" required>
+                            <input type="password" name="password2" id="id_password2" class="form-input" placeholder="••••••••"
+                                   value="{{ form.password2.value|default:'' }}" required>
                         </div>
+                        {% if form.password2.errors %}
+                            <div class="error-message">{{ form.password2.errors }}</div>
+                        {% endif %}
                     </div>
 
+                    <!-- Согласие с условиями (необязательное поле, просто имитация) -->
                     <div class="form-options">
                         <label class="checkbox-wrapper">
                             <input type="checkbox" class="checkbox-input" required>
@@ -98,6 +116,12 @@
                             <span class="checkbox-label">Я согласен с <a href="#" class="form-link">условиями использования</a></span>
                         </label>
                     </div>
+
+                    {% if form.non_field_errors %}
+                        <div class="error-message non-field-errors">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
 
                     <button type="submit" class="btn btn-primary btn-large btn-full">
                         Зарегистрироваться
@@ -112,7 +136,6 @@
         </div>
     </main>
 
-    <!-- Auth Footer -->
     <footer class="auth-footer">
         <p>Продолжая, вы соглашаетесь с <a href="#">Условиями использования</a> и <a href="#">Политикой конфиденциальности</a></p>
     </footer>

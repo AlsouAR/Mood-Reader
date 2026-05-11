@@ -1,0 +1,146 @@
+[
+  {
+    "model": "books.book",
+    "pk": 1,
+    "fields": {
+      "title": "Путь к осознанности",
+      "slug": "put-k-osoznannosti",
+      "authors": [1],
+      "genres": [1],
+      "annotation": "Практическое руководство по обретению внутреннего покоя и гармонии. Эта книга поможет вам научиться жить осознанно, находить радость в мелочах и справляться со стрессом.",
+      "image_url": "/media/books_covers/book-5.jpg",
+      "rating": 4.9,
+      "reviews_count": 734,
+      "pages": 224,
+      "publication_year": 2023,
+      "created_at": "2024-01-01T10:00:00Z",
+      "updated_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 2,
+    "fields": {
+      "title": "Шёпот сердца",
+      "slug": "shepot-serdca",
+      "authors": [2],
+      "genres": [2],
+      "annotation": "Нежная история любви, которая преодолевает все преграды. Молодая художница Эмма переезжает в маленький приморский городок и встречает таинственного незнакомца.",
+      "image_url": "/media/books_covers/book-3.jpg",
+      "rating": 4.8,
+      "reviews_count": 512,
+      "pages": 286,
+      "publication_year": 2023,
+      "created_at": "2024-01-02T10:00:00Z",
+      "updated_at": "2024-01-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 3,
+    "fields": {
+      "title": "Осенний бленд",
+      "slug": "osennij-blend",
+      "authors": [3],
+      "genres": [3],
+      "annotation": "Тёплая история о кофейне, где каждый находит своё счастье. Книга о любви, дружбе и ароматном кофе, который согревает душу в осенние вечера.",
+      "image_url": "/media/books_covers/book-1.jpg",
+      "rating": 4.7,
+      "reviews_count": 328,
+      "pages": 312,
+      "publication_year": 2023,
+      "created_at": "2024-01-03T10:00:00Z",
+      "updated_at": "2024-01-03T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 4,
+    "fields": {
+      "title": "Шёпот призматического леса",
+      "slug": "shepot-prizmaticheskogo-lesa",
+      "authors": [4],
+      "genres": [4],
+      "annotation": "Магическое путешествие в сердце древнего леса, где каждое дерево хранит свою тайну. Эпическая сага о храбрости, дружбе и силе природы.",
+      "image_url": "/media/books_covers/book-4.jpg",
+      "rating": 4.6,
+      "reviews_count": 189,
+      "pages": 542,
+      "publication_year": 2021,
+      "created_at": "2024-01-04T10:00:00Z",
+      "updated_at": "2024-01-04T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 5,
+    "fields": {
+      "title": "Шёпот прошлого",
+      "slug": "shepot-proshlogo",
+      "authors": [3],
+      "genres": [5],
+      "annotation": "Вечная история о любви и потерях, о том, как прошлое определяет наше будущее. Классический роман о семейных тайнах и поколенческих конфликтах.",
+      "image_url": "/media/books_covers/book-6.jpg",
+      "rating": 4.4,
+      "reviews_count": 167,
+      "pages": 384,
+      "publication_year": 2019,
+      "created_at": "2024-01-05T10:00:00Z",
+      "updated_at": "2024-01-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 6,
+    "fields": {
+      "title": "Шёпот цветов",
+      "slug": "shepot-cvetov",
+      "authors": [2],
+      "genres": [6],
+      "annotation": "Сборник стихов о красоте и хрупкости момента. Каждое стихотворение — это маленький мир, в котором читатель может найти отражение своих переживаний.",
+      "image_url": "/media/books_covers/book-8.jpg",
+      "rating": 4.7,
+      "reviews_count": 423,
+      "pages": 156,
+      "publication_year": 2023,
+      "created_at": "2024-01-06T10:00:00Z",
+      "updated_at": "2024-01-06T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 7,
+    "fields": {
+      "title": "Космический портал",
+      "slug": "kosmicheskij-portal",
+      "authors": [5],
+      "genres": [7],
+      "annotation": "Эпическое путешествие сквозь пространство и время. Когда учёный открывает портал в параллельные миры, он не подозревает, какие опасности его ждут.",
+      "image_url": "/media/books_covers/book-7.jpg",
+      "rating": 4.3,
+      "reviews_count": 298,
+      "pages": 456,
+      "publication_year": 2022,
+      "created_at": "2024-01-07T10:00:00Z",
+      "updated_at": "2024-01-07T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 8,
+    "fields": {
+      "title": "Тихий наследник",
+      "slug": "tixij-naslednik",
+      "authors": [6],
+      "genres": [8],
+      "annotation": "Загадочное исчезновение в старинном поместье. Детективная история, полная неожиданных поворотов и семейных тайн, которые лучше бы остались нераскрытыми.",
+      "image_url": "/media/books_covers/book-2.jpg",
+      "rating": 4.5,
+      "reviews_count": 256,
+      "pages": 428,
+      "publication_year": 2022,
+      "created_at": "2024-01-08T10:00:00Z",
+      "updated_at": "2024-01-08T10:00:00Z"
+    }
+  }
+]

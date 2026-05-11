@@ -1,0 +1,10 @@
+[
+  {"model": "books.genre", "pk": 1, "fields": {"name": "Саморазвитие", "slug": "samorazvitie"}},
+  {"model": "books.genre", "pk": 2, "fields": {"name": "Роман", "slug": "roman"}},
+  {"model": "books.genre", "pk": 3, "fields": {"name": "Современная проза", "slug": "sovremennaya-proza"}},
+  {"model": "books.genre", "pk": 4, "fields": {"name": "Фэнтези", "slug": "fentezi"}},
+  {"model": "books.genre", "pk": 5, "fields": {"name": "Классика", "slug": "klassika"}},
+  {"model": "books.genre", "pk": 6, "fields": {"name": "Поэзия", "slug": "poeziya"}},
+  {"model": "books.genre", "pk": 7, "fields": {"name": "Научная фантастика", "slug": "nauchnaya-fantastika"}},
+  {"model": "books.genre", "pk": 8, "fields": {"name": "Триллер", "slug": "triller"}}
+]
