@@ -18,8 +18,11 @@
                         <circle cx="12" cy="13" r="4"/>
                     </svg>
                 </label>
+                
+                
                 <!-- Скрытая форма для загрузки аватара через AJAX — опционально -->
             </div>
+            
             <div class="profile-info">
                 <div class="profile-name-wrapper">
                     <h1 class="profile-name">{{ user.first_name|default:user.username }}</h1>
@@ -33,10 +36,7 @@
                 </div>
                 <p class="profile-email">{{ user.email }}</p>
                 <p class="profile-bio">{{ user.bio|default:"О себе пока ничего не рассказано" }}</p>
-                <a href="{% url 'users:logout' %}" class="">
-                    <i class="fas fa-sign-out-alt"></i>
-                        <span>Выйти</span>
-                </a>
+                
                 <div class="profile-stats">
                     <div class="stat">
                         <span class="stat-value">{{ user.favorites.count }}</span>
@@ -47,9 +47,14 @@
                         <span class="stat-label">Запросов</span>
                     </div>
                     <div class="stat">
-                        <span class="stat-value">{{ user.date_joined|date:"Y" }}</span>
+                        <span class="stat-value">{{ y_old }}</span>
                         <span class="stat-label">Год с нами</span>
                     </div>
+                </div>
+                <div>
+                    <a href="{% url 'users:logout' %}" class="btn btn-primary2 btn-small">
+                        <span>Выйти</span>
+                    </a>
                 </div>
             </div>
         </div>
@@ -86,7 +91,7 @@
         </div>
 
         <!-- Tab Content: Favorites -->
-        <div class="tab-content" id="favorites">
+        <div class="tab-content active" id="favorites">
             {% if user.favorites.all %}
                 <div class="books-grid">
                     {% for book in user.favorites.all %}
@@ -161,7 +166,7 @@
         </div>
 
         <!-- Tab Content: Settings -->
-        <div class="tab-content active" id="settings">
+        <div class="tab-content " id="settings">
             <div class="settings-card">
                 <form method="post" enctype="multipart/form-data" action="{% url 'users:profile' %}">
                     {% csrf_token %}
@@ -169,18 +174,28 @@
                     <div class="form-group">
                         <label class="form-label" for="{{ form.avatar.id_for_label }}">Аватар</label>
                         {{ form.avatar }}
+                        <div class='text-error'>
+                            {% if form.image.errors %}
+                            {{ form.image.errors }}{% endif %}
+                        </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="{{ form.first_name.id_for_label }}">Имя</label>
-                        {{ form.first_name }}
+                        <input type="text" class="form-input" name="first_name" value="{{ form.first_name.value }}">
+                        {% if form.first_name.errors %}
+                            <div class="error-message">{{ form.first_name.errors }}</div>
+                        {% endif %}
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="{{ form.username.id_for_label }}">Email</label>
-                        {{ form.username }}
+                        <input type="text" class="form-input" name= "username" value="{{ form.username.value }}">
+                        {% if form.username.errors %}
+                            <div class="error-message">{{ form.username.errors }}</div>
+                        {% endif %}
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="{{ form.bio.id_for_label }}">О себе</label>
-                        {{ form.bio }}
+                        <textarea class="form-input" name="bio" rows="3" value="{{ form.bio.value|default:'' }}"> {{ form.bio.value }}</textarea>
                     </div>
 
                     <h3 style="margin-top: 2rem;">Уведомления</h3>
@@ -211,4 +226,30 @@
         </div>
     </div>
 </section>
+<script>
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tab = btn.dataset.tab;
+            
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            
+            btn.classList.add('active');
+            document.getElementById(tab).classList.add('active');
+        });
+    });
+
+    // Редактирование профиля: клик по кнопке "Редактировать" открывает вкладку "Настройки"
+    const editBtn = document.getElementById('editProfileBtn');
+    if (editBtn) {
+        editBtn.addEventListener('click', () => {
+            const settingsTab = document.querySelector('.tab-btn[data-tab="settings"]');
+            if (settingsTab) settingsTab.click();
+        });
+    }
+</script>
 {% endblock %}

@@ -3,8 +3,10 @@ from django.http import HttpResponseRedirect
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.contrib.auth.decorators import login_required
+from datetime import date
 
 
+from users.models import User
 from users.forms import UserLoginForm, UserRegistrationForm, ProfileForm
 
 
@@ -70,9 +72,12 @@ def profile(request):
         if form.is_valid():
             form.save()
             messages.success(request, " Ваши данные успешно обновлены")
-            return HttpResponseRedirect(reverse('user:profile'))
+            return HttpResponseRedirect(reverse('users:profile'))
     else:
         form = ProfileForm(instance=request.user)
+    today = date.today()
+    joined = request.user.date_joined
+    y_old = today.year - joined.year - ((today.month, today.day) < (joined.month, joined.day))
     
 
     context: dict[str, str] = {
