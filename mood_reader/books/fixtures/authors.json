@@ -4,5 +4,20 @@
   {"model": "books.author", "pk": 3, "fields": {"name": "Элеанор Вэнс", "slug": "eleanor-vens"}},
   {"model": "books.author", "pk": 4, "fields": {"name": "Элара Мунбим", "slug": "elara-munbim"}},
   {"model": "books.author", "pk": 5, "fields": {"name": "А.Р. Новак", "slug": "a-r-novak"}},
-  {"model": "books.author", "pk": 6, "fields": {"name": "Элеанор Блэквуд", "slug": "eleanor-blekvud"}}
+  {"model": "books.author", "pk": 6, "fields": {"name": "Элеанор Блэквуд", "slug": "eleanor-blekvud"}},
+  {"model": "books.author", "pk": 7, "fields": {"name": "Виктор Пелевин", "slug": "viktor-pelevin"}},
+  {"model": "books.author", "pk": 8, "fields": {"name": "Борис Акунин", "slug": "boris-akunin"}},
+  {"model": "books.author", "pk": 9, "fields": {"name": "Дмитрий Глуховский", "slug": "dmitry-glukhovsky"}},
+  {"model": "books.author", "pk": 10, "fields": {"name": "Татьяна Устинова", "slug": "tatiana-ustinova"}},
+  {"model": "books.author", "pk": 11, "fields": {"name": "Сергей Лукьяненко", "slug": "sergey-lukyanenko"}},
+  {"model": "books.author", "pk": 12, "fields": {"name": "Людмила Улицкая", "slug": "lyudmila-ulitskaya"}},
+  {"model": "books.author", "pk": 13, "fields": {"name": "Захар Прилепин", "slug": "zahar-prilepin"}},
+  {"model": "books.author", "pk": 14, "fields": {"name": "Александра Маринина", "slug": "aleksandra-marinina"}},
+  {"model": "books.author", "pk": 15, "fields": {"name": "Анджей Сапковский", "slug": "andzhey-sapkovskiy"}},
+  {"model": "books.author", "pk": 16, "fields": {"name": "Стивен Кинг", "slug": "stephen-king"}},
+  {"model": "books.author", "pk": 17, "fields": {"name": "Джоан Роулинг", "slug": "joan-rouling"}},
+  {"model": "books.author", "pk": 18, "fields": {"name": "Рэй Брэдбери", "slug": "ray-bredbury"}},
+  {"model": "books.author", "pk": 19, "fields": {"name": "Нил Гейман", "slug": "neil-geyman"}},
+  {"model": "books.author", "pk": 20, "fields": {"name": "Ю Несбё", "slug": "yu-nesbo"}},
+  {"model": "books.author", "pk": 21, "fields": {"name": "Михаил Булгаков", "slug": "mikhail-bulgakov"}}
 ]

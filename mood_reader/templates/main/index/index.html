@@ -21,8 +21,67 @@
                 Расскажи, как ты себя чувствуешь, и мы подберём идеальную книгу для твоего эмоционального состояния
             </p>
 
-            <!-- Mood Selector -->
-            <div class="mood-grid">
+             <form action="{% url 'books:results' %}" method="get" id="moodForm" class="mood-form-wrapper">
+                <!-- Mood Selector -->
+                <div class="mood-grid">
+                    <button type="submit" name="mood" value="energetic" class="mood-card mood-energetic">
+                        <div class="mood-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="5"/>
+                                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                            </svg>
+                        </div>
+                        <span class="mood-label">Бодрое</span>
+                        <span class="mood-desc">Энергичные и мотивирующие книги</span>
+                    </button>
+
+                    <button type="submit" name="mood" value="happy" class="mood-card mood-happy">
+                        <div class="mood-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                                <path d="M9 9h.01M15 9h.01"/>
+                            </svg>
+                        </div>
+                        <span class="mood-label">Весёлое</span>
+                        <span class="mood-desc">Лёгкие и радостные истории</span>
+                    </button>
+
+                    <button type="submit" name="mood" value="calm" class="mood-card mood-calm">
+                        <div class="mood-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                            </svg>
+                        </div>
+                        <span class="mood-label">Спокойное</span>
+                        <span class="mood-desc">Уютные и расслабляющие произведения</span>
+                    </button>
+
+                    <button type="submit" name="mood" value="sad" class="mood-card mood-sad">
+                        <div class="mood-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17.5 19c0-1.7-1.3-3-3-3h-5c-1.7 0-3 1.3-3 3"/>
+                                <circle cx="12" cy="10" r="3"/>
+                                <path d="M8.5 5.5c.5-1 1.8-1.5 3-1.5s2.5.5 3 1.5"/>
+                            </svg>
+                        </div>
+                        <span class="mood-label">Грустное</span>
+                        <span class="mood-desc">Книги для размышлений и утешения</span>
+                    </button>
+                </div>
+
+                <!-- Custom Mood Input -->
+                <div class="custom-mood">
+                    <textarea name="custom_mood" class="mood-input" placeholder='Или опишите своё настроение словами... (например: "Мне немного грустно и хочется уюта...")'></textarea>
+                    <button type="submit" class="btn-mood-submit">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+            {% comment %} <div class="mood-grid">
                 <a href="results.html?mood=energetic" class="mood-card mood-energetic">
                     <div class="mood-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -103,7 +162,7 @@
                     <h3 class="step-title">Читайте с удовольствием</h3>
                     <p class="step-desc">Выбирайте книгу и погружайтесь в чтение</p>
                 </div>
-            </div>
+            </div> {% endcomment %}
         </div>
     </section>
     <!-- Popular Books Section -->

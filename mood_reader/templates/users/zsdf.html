@@ -1,355 +1,338 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой профиль — Книжный терапевт</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-    <!-- Header -->
-    <header class="header">
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <!-- Results Header -->
+    <section class="results-header">
         <div class="container">
-            <a href="index.html" class="logo">
-                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            <a href="index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
                 </svg>
-                <span class="logo-text">Книжный терапевт</span>
+                На главную
             </a>
-            <nav class="nav">
-                <a href="index.html" class="nav-link">Главная</a>
-                <a href="results.html" class="nav-link">Подбор книг</a>
-                <a href="profile.html" class="nav-link active">Мой профиль</a>
-            </nav>
-            <a href="auth.html" class="btn btn-primary btn-small">Войти</a>
-        </div>
-    </header>
-
-    <!-- Profile Header -->
-    <section class="profile-header">
-        <div class="container">
-            <div class="profile-card">
-                <div class="profile-avatar-wrapper">
-                    <div class="profile-avatar">А</div>
-                    <button class="btn-avatar-edit">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                            <circle cx="12" cy="13" r="4"/>
-                        </svg>
-                    </button>
-                </div>
-                <div class="profile-info">
-                    <div class="profile-name-wrapper">
-                        <h1 class="profile-name">Александра</h1>
-                        <button class="btn btn-outline btn-small">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px; margin-right: 6px;">
-                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-                            </svg>
-                            Редактировать
-                        </button>
-                    </div>
-                    <p class="profile-email">alexandra@example.com</p>
-                    <p class="profile-bio">Люблю уютные вечера с хорошей книгой и чашкой чая</p>
-                    <div class="profile-stats">
-                        <div class="stat">
-                            <span class="stat-value">4</span>
-                            <span class="stat-label">Избранных</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-value">3</span>
-                            <span class="stat-label">Запросов</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-value">6</span>
-                            <span class="stat-label">Год с нами</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="results-title-wrapper">
+                <h1 class="results-title">Книги под ваше настроение: <span id="moodLabel">Все</span></h1>
+                <span class="mood-badge" id="moodBadge"></span>
             </div>
+            <p class="results-count">Найдено <span id="booksCount">{{ books|length }}</span> книг</p>
         </div>
     </section>
 
-    <!-- Profile Content -->
-    <section class="profile-content">
+    <!-- Results Content -->
+    <section class="results-content">
         <div class="container">
-            <!-- Tabs -->
-            <div class="profile-tabs">
-                <button class="tab-btn active" data-tab="favorites">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                    </svg>
-                    Избранные
-                    <span class="tab-count">4</span>
-                </button>
-                <button class="tab-btn" data-tab="history">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/>
-                        <path d="M12 6v6l4 2"/>
-                    </svg>
-                    История
-                </button>
-                <button class="tab-btn" data-tab="settings">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="3"/>
-                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-                    </svg>
-                    Настройки
-                </button>
-            </div>
-
-            <!-- Tab Content: Favorites -->
-            <div class="tab-content active" id="favorites">
-                <div class="books-grid">
-                    <div class="book-card" onclick="openBookModal('book1')">
-                        <div class="book-cover">
-                            <img src="images/books/book-5.jpg" alt="Путь к осознанности">
-                            <span class="book-genre">Саморазвитие</span>
-                            <button class="btn-favorite active" onclick="event.stopPropagation(); toggleFavorite(this)">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                                </svg>
-                            </button>
+            <div class="results-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar">
+                    <div class="filters-card">
+                        <div class="filters-header">
+                            <h3>Фильтры</h3>
+                            <button class="btn-reset" onclick="resetFilters()">Сбросить</button>
                         </div>
-                        <div class="book-info">
-                            <h3 class="book-title">Путь к осознанности</h3>
-                            <p class="book-author">Анна Ли</p>
-                            <div class="book-rating">
-                                <div class="stars">
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Жанр</label>
+                            <div class="filter-tags">
+                                <button class="filter-tag active" data-filter="genre" data-value="all">Все жанры</button>
+                                <button class="filter-tag" data-filter="genre" data-value="prose">Современная проза</button>
+                                <button class="filter-tag" data-filter="genre" data-value="romance">Роман</button>
+                                <button class="filter-tag" data-filter="genre" data-value="thriller">Триллер</button>
+                                <button class="filter-tag" data-filter="genre" data-value="fantasy">Фэнтези</button>
+                                <button class="filter-tag" data-filter="genre" data-value="scifi">Научная фантастика</button>
+                                <button class="filter-tag" data-filter="genre" data-value="classic">Классика</button>
+                                <button class="filter-tag" data-filter="genre" data-value="poetry">Поэзия</button>
+                                <button class="filter-tag" data-filter="genre" data-value="selfhelp">Саморазвитие</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Автор</label>
+                            <div class="input-wrapper">
+                                <input type="text" class="form-input" placeholder="Поиск по автору..." id="authorFilter">
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Рейтинг</label>
+                            <div class="filter-tags">
+                                <button class="filter-tag active" data-filter="rating" data-value="all">Любой</button>
+                                <button class="filter-tag" data-filter="rating" data-value="4.5">4.5+</button>
+                                <button class="filter-tag" data-filter="rating" data-value="4.0">4.0+</button>
+                                <button class="filter-tag" data-filter="rating" data-value="3.5">3.5+</button>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Books Grid -->
+                <div class="results-main">
+                    <div class="books-grid" id="booksGrid">
+                        <!-- Book 1 -->
+                        <div class="book-card" data-genre="selfhelp" data-rating="4.9" onclick="openBookModal('book1')">
+                            <div class="book-cover">
+                                <img src="{% static 'images/books/book-5.jpg' %}" alt="Путь к осознанности">
+                                <span class="book-genre">Саморазвитие</span>
+                                <button class="btn-favorite" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Путь к осознанности</h3>
+                                <p class="book-author">Анна Ли</p>
+                                <div class="book-rating">
+                                    <div class="stars">
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                    </div>
+                                    <span class="rating-value">4.9</span>
+                                    <span class="rating-count">(734)</span>
                                 </div>
-                                <span class="rating-value">4.9</span>
+                                <div class="book-meta">
+                                    <span>224 стр.</span>
+                                    <span>2023</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Book 2 -->
+                        <div class="book-card" data-genre="romance" data-rating="4.8" onclick="openBookModal('book2')">
+                            <div class="book-cover">
+                                <img src="{% static 'images/books/book-3.jpg' %}" alt="Шёпот сердца">
+                                <span class="book-genre">Роман</span>
+                                <button class="btn-favorite" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Шёпот сердца</h3>
+                                <p class="book-author">Изабелла Грейс</p>
+                                <div class="book-rating">
+                                    <div class="stars">
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star half" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                    </div>
+                                    <span class="rating-value">4.8</span>
+                                    <span class="rating-count">(512)</span>
+                                </div>
+                                <div class="book-meta">
+                                    <span>286 стр.</span>
+                                    <span>2023</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Book 3 -->
+                        <div class="book-card" data-genre="prose" data-rating="4.7" onclick="openBookModal('book3')">
+                            <div class="book-cover">
+                                <img src="{% static 'images/books/book-1.jpg' %}" alt="Осенний бленд">
+                                <span class="book-genre">Современная проза</span>
+                                <button class="btn-favorite" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Осенний бленд</h3>
+                                <p class="book-author">Элеанор Вэнс</p>
+                                <div class="book-rating">
+                                    <div class="stars">
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star half" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                    </div>
+                                    <span class="rating-value">4.7</span>
+                                    <span class="rating-count">(328)</span>
+                                </div>
+                                <div class="book-meta">
+                                    <span>312 стр.</span>
+                                    <span>2023</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Book 4 -->
+                        <div class="book-card" data-genre="fantasy" data-rating="4.6" onclick="openBookModal('book4')">
+                            <div class="book-cover">
+                                <img src="{% static 'images/books/book-4.jpg' %}" alt="Шёпот призматического леса">
+                                <span class="book-genre">Фэнтези</span>
+                                <button class="btn-favorite" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Шёпот призматического леса</h3>
+                                <p class="book-author">Элара Мунбим</p>
+                                <div class="book-rating">
+                                    <div class="stars">
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                    </div>
+                                    <span class="rating-value">4.6</span>
+                                    <span class="rating-count">(189)</span>
+                                </div>
+                                <div class="book-meta">
+                                    <span>542 стр.</span>
+                                    <span>2021</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Book 5 -->
+                        <div class="book-card" data-genre="classic" data-rating="4.4" onclick="openBookModal('book5')">
+                            <div class="book-cover">
+                                <img src="{% static 'images/books/book-6.jpg' %}" alt="Шёпот прошлого">
+                                <span class="book-genre">Классика</span>
+                                <button class="btn-favorite" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Шёпот прошлого</h3>
+                                <p class="book-author">Элеанор Вэнс</p>
+                                <div class="book-rating">
+                                    <div class="stars">
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                    </div>
+                                    <span class="rating-value">4.4</span>
+                                    <span class="rating-count">(167)</span>
+                                </div>
+                                <div class="book-meta">
+                                    <span>384 стр.</span>
+                                    <span>2019</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Book 6 -->
+                        <div class="book-card" data-genre="poetry" data-rating="4.7" onclick="openBookModal('book6')">
+                            <div class="book-cover">
+                                <img src="{% static 'images/books/book-8.jpg' %}" alt="Шёпот цветов">
+                                <span class="book-genre">Поэзия</span>
+                                <button class="btn-favorite" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Шёпот цветов</h3>
+                                <p class="book-author">Изабелла Грейс</p>
+                                <div class="book-rating">
+                                    <div class="stars">
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star half" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                    </div>
+                                    <span class="rating-value">4.7</span>
+                                    <span class="rating-count">(423)</span>
+                                </div>
+                                <div class="book-meta">
+                                    <span>156 стр.</span>
+                                    <span>2023</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Book 7 -->
+                        <div class="book-card" data-genre="scifi" data-rating="4.3" onclick="openBookModal('book7')">
+                            <div class="book-cover">
+                                <img src="{% static 'images/books/book-7.jpg' %}" alt="Космический портал">
+                                <span class="book-genre">Научная фантастика</span>
+                                <button class="btn-favorite" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Космический портал</h3>
+                                <p class="book-author">А.Р. Новак</p>
+                                <div class="book-rating">
+                                    <div class="stars">
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                    </div>
+                                    <span class="rating-value">4.3</span>
+                                    <span class="rating-count">(298)</span>
+                                </div>
+                                <div class="book-meta">
+                                    <span>456 стр.</span>
+                                    <span>2022</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Book 8 -->
+                        <div class="book-card" data-genre="thriller" data-rating="4.5" onclick="openBookModal('book8')">
+                            <div class="book-cover">
+                                <img src="{% static 'images/books/book-2.jpg' %}" alt="Тихий наследник">
+                                <span class="book-genre">Триллер</span>
+                                <button class="btn-favorite" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Тихий наследник</h3>
+                                <p class="book-author">Элеанор Блэквуд</p>
+                                <div class="book-rating">
+                                    <div class="stars">
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="star half" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                    </div>
+                                    <span class="rating-value">4.5</span>
+                                    <span class="rating-count">(256)</span>
+                                </div>
+                                <div class="book-meta">
+                                    <span>428 стр.</span>
+                                    <span>2022</span>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="book-card" onclick="openBookModal('book2')">
-                        <div class="book-cover">
-                            <img src="images/books/book-3.jpg" alt="Шёпот сердца">
-                            <span class="book-genre">Роман</span>
-                            <button class="btn-favorite active" onclick="event.stopPropagation(); toggleFavorite(this)">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                                </svg>
-                            </button>
-                        </div>
-                        <div class="book-info">
-                            <h3 class="book-title">Шёпот сердца</h3>
-                            <p class="book-author">Изабелла Грейс</p>
-                            <div class="book-rating">
-                                <div class="stars">
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star half" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                </div>
-                                <span class="rating-value">4.8</span>
-                            </div>
-                        </div>
+                    <div class="load-more">
+                        <button class="btn btn-outline btn-large">Загрузить ещё</button>
                     </div>
-
-                    <div class="book-card" onclick="openBookModal('book3')">
-                        <div class="book-cover">
-                            <img src="images/books/book-1.jpg" alt="Осенний бленд">
-                            <span class="book-genre">Современная проза</span>
-                            <button class="btn-favorite active" onclick="event.stopPropagation(); toggleFavorite(this)">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                                </svg>
-                            </button>
-                        </div>
-                        <div class="book-info">
-                            <h3 class="book-title">Осенний бленд</h3>
-                            <p class="book-author">Элеанор Вэнс</p>
-                            <div class="book-rating">
-                                <div class="stars">
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star half" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                </div>
-                                <span class="rating-value">4.7</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="book-card" onclick="openBookModal('book6')">
-                        <div class="book-cover">
-                            <img src="images/books/book-8.jpg" alt="Шёпот цветов">
-                            <span class="book-genre">Поэзия</span>
-                            <button class="btn-favorite active" onclick="event.stopPropagation(); toggleFavorite(this)">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                                </svg>
-                            </button>
-                        </div>
-                        <div class="book-info">
-                            <h3 class="book-title">Шёпот цветов</h3>
-                            <p class="book-author">Изабелла Грейс</p>
-                            <div class="book-rating">
-                                <div class="stars">
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star filled" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    <svg class="star half" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                </div>
-                                <span class="rating-value">4.7</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tab Content: History -->
-            <div class="tab-content" id="history">
-                <div class="history-list">
-                    <div class="history-item">
-                        <div class="history-mood">
-                            <span class="history-emoji">🍃</span>
-                        </div>
-                        <div class="history-info">
-                            <p class="history-mood-name">Спокойное</p>
-                            <p class="history-count">6 книг найдено</p>
-                        </div>
-                        <div class="history-date">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                                <path d="M16 2v4M8 2v4M3 10h18"/>
-                            </svg>
-                            15 января
-                        </div>
-                    </div>
-                    <div class="history-item">
-                        <div class="history-mood">
-                            <span class="history-emoji">😊</span>
-                        </div>
-                        <div class="history-info">
-                            <p class="history-mood-name">Весёлое</p>
-                            <p class="history-count">4 книги найдено</p>
-                        </div>
-                        <div class="history-date">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                                <path d="M16 2v4M8 2v4M3 10h18"/>
-                            </svg>
-                            10 января
-                        </div>
-                    </div>
-                    <div class="history-item">
-                        <div class="history-mood">
-                            <span class="history-emoji">☁️</span>
-                        </div>
-                        <div class="history-info">
-                            <p class="history-mood-name">Грустное</p>
-                            <p class="history-count">5 книг найдено</p>
-                        </div>
-                        <div class="history-date">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                                <path d="M16 2v4M8 2v4M3 10h18"/>
-                            </svg>
-                            5 января
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tab Content: Settings -->
-            <div class="tab-content" id="settings">
-                <div class="settings-card">
-                    <h3>Личная информация</h3>
-                    <div class="form-group">
-                        <label class="form-label">Имя</label>
-                        <input type="text" class="form-input" value="Александра">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Email</label>
-                        <input type="email" class="form-input" value="alexandra@example.com">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">О себе</label>
-                        <textarea class="form-input" rows="3">Люблю уютные вечера с хорошей книгой и чашкой чая</textarea>
-                    </div>
-
-                    <h3 style="margin-top: 2rem;">Уведомления</h3>
-                    <div class="setting-item">
-                        <div>
-                            <p class="setting-title">Push-уведомления</p>
-                            <p class="setting-desc">Получать уведомления о новых рекомендациях</p>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox" checked>
-                            <span class="switch-slider"></span>
-                        </label>
-                    </div>
-                    <div class="setting-item">
-                        <div>
-                            <p class="setting-title">Email-рассылка</p>
-                            <p class="setting-desc">Еженедельная подборка книг</p>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox">
-                            <span class="switch-slider"></span>
-                        </label>
-                    </div>
-
-                    <button class="btn btn-primary btn-large" style="margin-top: 2rem; width: 100%;">Сохранить изменения</button>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="index.html" class="logo">
-                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-                        </svg>
-                        <span class="logo-text">Книжный терапевт</span>
-                    </a>
-                    <p class="footer-desc">Находим идеальные книги для вашего настроения. Погрузитесь в мир литературы, которая понимает вас.</p>
-                </div>
-                <div class="footer-nav">
-                    <h4>Навигация</h4>
-                    <a href="index.html">Главная</a>
-                    <a href="results.html">Подбор книг</a>
-                    <a href="profile.html">Профиль</a>
-                </div>
-                <div class="footer-social">
-                    <h4>Контакты</h4>
-                    <div class="social-links">
-                        <a href="#" class="social-link">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>
-                        </a>
-                        <a href="#" class="social-link">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
-                        </a>
-                        <a href="#" class="social-link">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>2026 Книжный терапевт. Все права защищены.</p>
-                <p>Сделано с ❤️ для книголюбов</p>
-            </div>
-        </div>
-    </footer>
-
     <!-- Book Modal -->
     <div class="modal" id="bookModal">
         <div class="modal-overlay" onclick="closeBookModal()"></div>
@@ -386,7 +369,7 @@
         // Book data
         const booksData = {
             book1: {
-                cover: 'images/books/book-5.jpg',
+                cover: '{% static "images/books/book-5.jpg" %}',
                 genre: 'Саморазвитие',
                 title: 'Путь к осознанности',
                 author: 'Анна Ли',
@@ -394,10 +377,10 @@
                 reviews: 734,
                 pages: 224,
                 year: 2023,
-                annotation: 'Практическое руководство по обретению внутреннего покоя и гармонии.'
+                annotation: 'Практическое руководство по обретению внутреннего покоя и гармонии. Эта книга поможет вам научиться жить осознанно, находить радость в мелочах и справляться со стрессом.'
             },
             book2: {
-                cover: 'images/books/book-3.jpg',
+                cover: '{% static "images/books/book-3.jpg" %}',
                 genre: 'Роман',
                 title: 'Шёпот сердца',
                 author: 'Изабелла Грейс',
@@ -405,10 +388,10 @@
                 reviews: 512,
                 pages: 286,
                 year: 2023,
-                annotation: 'Нежная история любви, которая преодолевает все преграды.'
+                annotation: 'Нежная история любви, которая преодолевает все преграды. Молодая художница Эмма переезжает в маленький приморский городок и встречает таинственного незнакомца.'
             },
             book3: {
-                cover: 'images/books/book-1.jpg',
+                cover: '{% static "images/books/book-1.jpg" %}',
                 genre: 'Современная проза',
                 title: 'Осенний бленд',
                 author: 'Элеанор Вэнс',
@@ -416,10 +399,32 @@
                 reviews: 328,
                 pages: 312,
                 year: 2023,
-                annotation: 'Тёплая история о кофейне, где каждый находит своё счастье.'
+                annotation: 'Тёплая история о кофейне, где каждый находит своё счастье. Книга о любви, дружбе и ароматном кофе, который согревает душу в осенние вечера.'
+            },
+            book4: {
+                cover: '{% static "images/books/book-4.jpg" %}',
+                genre: 'Фэнтези',
+                title: 'Шёпот призматического леса',
+                author: 'Элара Мунбим',
+                rating: 4.6,
+                reviews: 189,
+                pages: 542,
+                year: 2021,
+                annotation: 'Магическое путешествие в сердце древнего леса, где каждое дерево хранит свою тайну. Эпическая сага о храбрости, дружбе и силе природы.'
+            },
+            book5: {
+                cover: '{% static "images/books/book-6.jpg" %}',
+                genre: 'Классика',
+                title: 'Шёпот прошлого',
+                author: 'Элеанор Вэнс',
+                rating: 4.4,
+                reviews: 167,
+                pages: 384,
+                year: 2019,
+                annotation: 'Вечная история о любви и потерях, о том, как прошлое определяет наше будущее. Классический роман о семейных тайнах и поколенческих конфликтах.'
             },
             book6: {
-                cover: 'images/books/book-8.jpg',
+                cover: '{% static "images/books/book-8.jpg" %}',
                 genre: 'Поэзия',
                 title: 'Шёпот цветов',
                 author: 'Изабелла Грейс',
@@ -427,25 +432,58 @@
                 reviews: 423,
                 pages: 156,
                 year: 2023,
-                annotation: 'Сборник стихов о красоте и хрупкости момента.'
+                annotation: 'Сборник стихов о красоте и хрупкости момента. Каждое стихотворение — это маленький мир, в котором читатель может найти отражение своих переживаний.'
+            },
+            book7: {
+                cover: '{% static "images/books/book-7.jpg" %}',
+                genre: 'Научная фантастика',
+                title: 'Космический портал',
+                author: 'А.Р. Новак',
+                rating: 4.3,
+                reviews: 298,
+                pages: 456,
+                year: 2022,
+                annotation: 'Эпическое путешествие сквозь пространство и время. Когда учёный открывает портал в параллельные миры, он не подозревает, какие опасности его ждут.'
+            },
+            book8: {
+                cover: '{% static "images/books/book-2.jpg" %}',
+                genre: 'Триллер',
+                title: 'Тихий наследник',
+                author: 'Элеанор Блэквуд',
+                rating: 4.5,
+                reviews: 256,
+                pages: 428,
+                year: 2022,
+                annotation: 'Загадочное исчезновение в старинном поместье. Детективная история, полная неожиданных поворотов и семейных тайн, которые лучше бы остались нераскрытыми.'
             }
         };
 
-        // Tab switching
-        const tabBtns = document.querySelectorAll('.tab-btn');
-        const tabContents = document.querySelectorAll('.tab-content');
+        // Parse URL params
+        const urlParams = new URLSearchParams(window.location.search);
+        const mood = urlParams.get('mood');
+        const custom = urlParams.get('custom');
 
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const tab = btn.dataset.tab;
-                
-                tabBtns.forEach(b => b.classList.remove('active'));
-                tabContents.forEach(c => c.classList.remove('active'));
-                
-                btn.classList.add('active');
-                document.getElementById(tab).classList.add('active');
-            });
-        });
+        // Set mood label
+        const moodLabels = {
+            energetic: 'Бодрое',
+            happy: 'Весёлое',
+            calm: 'Спокойное',
+            sad: 'Грустное'
+        };
+
+        const moodEmojis = {
+            energetic: '☀️',
+            happy: '😊',
+            calm: '🍃',
+            sad: '☁️'
+        };
+
+        if (mood && moodLabels[mood]) {
+            document.getElementById('moodLabel').textContent = moodLabels[mood];
+            document.getElementById('moodBadge').innerHTML = moodEmojis[mood] + ' ' + moodLabels[mood];
+        } else if (custom) {
+            document.getElementById('moodLabel').textContent = '"' + custom + '"';
+        }
 
         function openBookModal(bookId) {
             const book = booksData[bookId];
@@ -490,6 +528,56 @@
             btn.classList.toggle('active');
         }
 
+        // Filter functionality
+        const filterTags = document.querySelectorAll('.filter-tag');
+        filterTags.forEach(tag => {
+            tag.addEventListener('click', function() {
+                const filterType = this.dataset.filter;
+                const filterValue = this.dataset.value;
+                
+                // Remove active from same filter type
+                document.querySelectorAll(`.filter-tag[data-filter="${filterType}"]`).forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                applyFilters();
+            });
+        });
+
+        function applyFilters() {
+            const activeGenre = document.querySelector('.filter-tag[data-filter="genre"].active')?.dataset.value || 'all';
+            const activeRating = document.querySelector('.filter-tag[data-filter="rating"].active')?.dataset.value || 'all';
+            const authorFilter = document.getElementById('authorFilter').value.toLowerCase();
+            
+            const books = document.querySelectorAll('.book-card');
+            let visibleCount = 0;
+            
+            books.forEach(book => {
+                const genre = book.dataset.genre;
+                const rating = parseFloat(book.dataset.rating);
+                const author = book.querySelector('.book-author').textContent.toLowerCase();
+                
+                let show = true;
+                
+                if (activeGenre !== 'all' && genre !== activeGenre) show = false;
+                if (activeRating !== 'all' && rating < parseFloat(activeRating)) show = false;
+                if (authorFilter && !author.includes(authorFilter)) show = false;
+                
+                book.style.display = show ? 'block' : 'none';
+                if (show) visibleCount++;
+            });
+            
+            document.getElementById('booksCount').textContent = visibleCount;
+        }
+
+        function resetFilters() {
+            document.querySelectorAll('.filter-tag').forEach(tag => tag.classList.remove('active'));
+            document.querySelectorAll('.filter-tag[data-value="all"]').forEach(tag => tag.classList.add('active'));
+            document.getElementById('authorFilter').value = '';
+            applyFilters();
+        }
+
+        document.getElementById('authorFilter').addEventListener('input', applyFilters);
+
         // Close modal on Escape key
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
@@ -497,5 +585,4 @@
             }
         });
     </script>
-</body>
-</html>
+{% endblock %}

@@ -6,5 +6,10 @@
   {"model": "books.genre", "pk": 5, "fields": {"name": "Классика", "slug": "klassika"}},
   {"model": "books.genre", "pk": 6, "fields": {"name": "Поэзия", "slug": "poeziya"}},
   {"model": "books.genre", "pk": 7, "fields": {"name": "Научная фантастика", "slug": "nauchnaya-fantastika"}},
-  {"model": "books.genre", "pk": 8, "fields": {"name": "Триллер", "slug": "triller"}}
+  {"model": "books.genre", "pk": 8, "fields": {"name": "Триллер", "slug": "triller"}},
+  {"model": "books.genre", "pk": 9, "fields": {"name": "Детектив", "slug": "detektiv"}},
+  {"model": "books.genre", "pk": 10, "fields": {"name": "Приключения", "slug": "priklyucheniya"}},
+  {"model": "books.genre", "pk": 11, "fields": {"name": "Ужасы", "slug": "uzhasy"}},
+  {"model": "books.genre", "pk": 12, "fields": {"name": "Научно-популярная литература", "slug": "nauchpop"}},
+  {"model": "books.genre", "pk": 13, "fields": {"name": "Биография", "slug": "biografiya"}}
 ]

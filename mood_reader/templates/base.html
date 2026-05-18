@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
     <title>Книжный терапевт — Найди книгу под своё настроение</title>
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -38,6 +39,37 @@
    <main>
         {% block content %}{% endblock content %}
    </main>
+   <!-- Book Modal -->
+    <div class="modal" id="bookModal">
+        <div class="modal-overlay" onclick="closeBookModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeBookModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="modal-body">
+                <div class="modal-book-cover">
+                    <img id="modalBookCover" src="" alt="">
+                </div>
+                <div class="modal-book-info">
+                    <span class="modal-book-genre" id="modalBookGenre"></span>
+                    <h2 class="modal-book-title" id="modalBookTitle"></h2>
+                    <p class="modal-book-author" id="modalBookAuthor"></p>
+                    <div class="modal-book-rating" id="modalBookRating"></div>
+                    <div class="modal-book-meta">
+                        <span id="modalBookPages"></span>
+                        <span id="modalBookYear"></span>
+                    </div>
+                    <div class="modal-book-annotation">
+                        <h4>Аннотация</h4>
+                        <p id="modalBookAnnotation"></p>
+                    </div>
+                    <button id="modalFavoriteBtn" class="btn btn-primary btn-large">Добавить в избранное</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <!-- Footer -->
     <footer class="footer">
         <div class="container">

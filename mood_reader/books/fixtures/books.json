@@ -142,5 +142,545 @@
       "created_at": "2024-01-08T10:00:00Z",
       "updated_at": "2024-01-08T10:00:00Z"
     }
+  },
+  {
+    "model": "books.book",
+    "pk": 9,
+    "fields": {
+      "title": "Generation «П»",
+      "slug": "generation-p",
+      "authors": [7],
+      "genres": [3],
+      "annotation": "Культовый роман о мире рекламы, гламура и мифов современной России. Главный герой Вавилен Татарский оказывается в водовороте креативных интриг.",
+      "image_url": "https://cdn.livelib.ru/cover/100/155404.jpg",
+      "rating": 4.2,
+      "reviews_count": 4521,
+      "pages": 352,
+      "publication_year": 1999,
+      "created_at": "2024-02-01T10:00:00Z",
+      "updated_at": "2024-02-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 10,
+    "fields": {
+      "title": "Левиафан",
+      "slug": "leviafan",
+      "authors": [8],
+      "genres": [9],
+      "annotation": "Классический детектив об отставном дипломате Эрасте Фандорине. В поезде «Бомбей — Лондон» найдён мёртвый богач. Фандорин берётся за расследование.",
+      "image_url": "https://cdn.livelib.ru/cover/100/268404.jpg",
+      "rating": 4.4,
+      "reviews_count": 3210,
+      "pages": 352,
+      "publication_year": 1998,
+      "created_at": "2024-02-02T10:00:00Z",
+      "updated_at": "2024-02-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 11,
+    "fields": {
+      "title": "Метро 2033",
+      "slug": "metro-2033",
+      "authors": [9],
+      "genres": [7, 11],
+      "annotation": "Постапокалиптический роман. Ядерная война уничтожила цивилизацию, выжившие прячутся в московском метро. Молодой герой Артём отправляется в опасное путешествие.",
+      "image_url": "https://cdn.livelib.ru/cover/100/190404.jpg",
+      "rating": 4.5,
+      "reviews_count": 8210,
+      "pages": 416,
+      "publication_year": 2005,
+      "created_at": "2024-02-03T10:00:00Z",
+      "updated_at": "2024-02-03T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 12,
+    "fields": {
+      "title": "Подкидыш",
+      "slug": "podkidysh",
+      "authors": [10],
+      "genres": [9],
+      "annotation": "Детектив о личной жизни и расследовании прокурора Надежды Некрасовой. В лесу находят тело младенца, и Надежде предстоит раскрыть страшную тайну.",
+      "image_url": "https://cdn.livelib.ru/cover/100/250404.jpg",
+      "rating": 4.1,
+      "reviews_count": 980,
+      "pages": 384,
+      "publication_year": 2018,
+      "created_at": "2024-02-04T10:00:00Z",
+      "updated_at": "2024-02-04T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 13,
+    "fields": {
+      "title": "Ночной дозор",
+      "slug": "nochnoy-dozor",
+      "authors": [11],
+      "genres": [4],
+      "annotation": "Культовая фэнтези о борьбе Света и Тьмы. В Москве существуют Иные — маги, которые следят за равновесием. Начинается Великое противостояние.",
+      "image_url": "https://cdn.livelib.ru/cover/100/120404.jpg",
+      "rating": 4.6,
+      "reviews_count": 11230,
+      "pages": 496,
+      "publication_year": 1998,
+      "created_at": "2024-02-05T10:00:00Z",
+      "updated_at": "2024-02-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 14,
+    "fields": {
+      "title": "Зелёный шатёр",
+      "slug": "zelyonyy-shatyor",
+      "authors": [12],
+      "genres": [3],
+      "annotation": "Роман-эпопея о поколении шестидесятников. История трёх друзей, их любви, творчества и противостояния системе в Советском Союзе.",
+      "image_url": "https://cdn.livelib.ru/cover/100/170404.jpg",
+      "rating": 4.2,
+      "reviews_count": 2150,
+      "pages": 768,
+      "publication_year": 2011,
+      "created_at": "2024-02-06T10:00:00Z",
+      "updated_at": "2024-02-06T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 15,
+    "fields": {
+      "title": "Обитель",
+      "slug": "obitel",
+      "authors": [13],
+      "genres": [3, 5],
+      "annotation": "Роман о Соловецком лагере особого назначения. История заключённого Артёма Горяинова, его любви и попытки выжить в аду ГУЛАГа.",
+      "image_url": "https://cdn.livelib.ru/cover/100/230404.jpg",
+      "rating": 4.3,
+      "reviews_count": 2980,
+      "pages": 736,
+      "publication_year": 2014,
+      "created_at": "2024-02-07T10:00:00Z",
+      "updated_at": "2024-02-07T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 16,
+    "fields": {
+      "title": "Стилист",
+      "slug": "stilist",
+      "authors": [14],
+      "genres": [9],
+      "annotation": "Детектив о серийном убийце, который оставляет на месте преступлений стихи. Следователь Настя Каменская ищет маньяка.",
+      "image_url": "https://cdn.livelib.ru/cover/100/140404.jpg",
+      "rating": 4.0,
+      "reviews_count": 1720,
+      "pages": 448,
+      "publication_year": 1996,
+      "created_at": "2024-02-08T10:00:00Z",
+      "updated_at": "2024-02-08T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 17,
+    "fields": {
+      "title": "Ведьмак: Последнее желание",
+      "slug": "vedmak-poslednee-zhelanie",
+      "authors": [15],
+      "genres": [4],
+      "annotation": "Первый сборник рассказов о ведьмаке Геральте. Знакомство с миром, где магия, чудовища и судьба сплетены воедино.",
+      "image_url": "https://cdn.livelib.ru/cover/100/110404.jpg",
+      "rating": 4.7,
+      "reviews_count": 9320,
+      "pages": 368,
+      "publication_year": 1993,
+      "created_at": "2024-02-09T10:00:00Z",
+      "updated_at": "2024-02-09T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 18,
+    "fields": {
+      "title": "Оно",
+      "slug": "ono",
+      "authors": [16],
+      "genres": [11],
+      "annotation": "Знаменитый роман ужасов о древнем зле, пробуждающемся каждые 27 лет в американском городке. Группа детей бросает вызов чудовищу.",
+      "image_url": "https://cdn.livelib.ru/cover/100/180404.jpg",
+      "rating": 4.5,
+      "reviews_count": 14250,
+      "pages": 1248,
+      "publication_year": 1986,
+      "created_at": "2024-02-10T10:00:00Z",
+      "updated_at": "2024-02-10T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 19,
+    "fields": {
+      "title": "Гарри Поттер и философский камень",
+      "slug": "garri-potter-filosofskiy-kamen",
+      "authors": [17],
+      "genres": [4],
+      "annotation": "Первый роман о мальчике-волшебнике. Гарри узнаёт, что он волшебник, и поступает в Хогвартс, где начинаются его приключения.",
+      "image_url": "https://cdn.livelib.ru/cover/100/105404.jpg",
+      "rating": 4.8,
+      "reviews_count": 28700,
+      "pages": 432,
+      "publication_year": 1997,
+      "created_at": "2024-02-11T10:00:00Z",
+      "updated_at": "2024-02-11T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 20,
+    "fields": {
+      "title": "Вино из одуванчиков",
+      "slug": "vino-iz-oduvanchikov",
+      "authors": [18],
+      "genres": [3],
+      "annotation": "Автобиографический роман о лете 1928 года в маленьком американском городке. Тёплая, ностальгическая история о детстве и взрослении.",
+      "image_url": "https://cdn.livelib.ru/cover/100/160404.jpg",
+      "rating": 4.6,
+      "reviews_count": 8750,
+      "pages": 320,
+      "publication_year": 1957,
+      "created_at": "2024-02-12T10:00:00Z",
+      "updated_at": "2024-02-12T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 21,
+    "fields": {
+      "title": "Американские боги",
+      "slug": "amerikanskie-bogi",
+      "authors": [19],
+      "genres": [4],
+      "annotation": "Роман о древних богах, которые переселились в Америку вместе с людьми. Тень едет через страну, сталкиваясь с мифами и реальностью.",
+      "image_url": "https://cdn.livelib.ru/cover/100/200404.jpg",
+      "rating": 4.4,
+      "reviews_count": 6740,
+      "pages": 672,
+      "publication_year": 2001,
+      "created_at": "2024-02-13T10:00:00Z",
+      "updated_at": "2024-02-13T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 22,
+    "fields": {
+      "title": "Снеговик",
+      "slug": "snegovik",
+      "authors": [20],
+      "genres": [9],
+      "annotation": "Детектив о норвежском сыщике Харри Холе. Женщины пропадают в день первого снега, и на месте преступлений оказывается снеговик.",
+      "image_url": "https://cdn.livelib.ru/cover/100/210404.jpg",
+      "rating": 4.3,
+      "reviews_count": 4780,
+      "pages": 512,
+      "publication_year": 2007,
+      "created_at": "2024-02-14T10:00:00Z",
+      "updated_at": "2024-02-14T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 23,
+    "fields": {
+      "title": "Мастер и Маргарита",
+      "slug": "master-i-margarita",
+      "authors": [21],
+      "genres": [5, 4],
+      "annotation": "Великий роман Михаила Булгакова. Сатира на советскую действительность, история любви Мастера и Маргариты, визит сатаны в Москву.",
+      "image_url": "https://cdn.livelib.ru/cover/100/115404.jpg",
+      "rating": 4.9,
+      "reviews_count": 32100,
+      "pages": 512,
+      "publication_year": 1967,
+      "created_at": "2024-02-15T10:00:00Z",
+      "updated_at": "2024-02-15T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 24,
+    "fields": {
+      "title": "451° по Фаренгейту",
+      "slug": "451-po-farengeytu",
+      "authors": [18],
+      "genres": [7],
+      "annotation": "Роман-антиутопия о мире, где книги запрещены, а пожарные сжигают их. Главный герой начинает сомневаться в правильности такой системы.",
+      "image_url": "https://cdn.livelib.ru/cover/100/125404.jpg",
+      "rating": 4.5,
+      "reviews_count": 16200,
+      "pages": 256,
+      "publication_year": 1953,
+      "created_at": "2024-02-16T10:00:00Z",
+      "updated_at": "2024-02-16T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 25,
+    "fields": {
+      "title": "Часодеи. Часовой ключ",
+      "slug": "chasodei-chasovoy-klyuch",
+      "authors": [11],
+      "genres": [4],
+      "annotation": "Роман в жанре фэнтези о волшебниках времени. Девочка Василиса попадает в мир, где время подвластно часовщикам.",
+      "image_url": "https://cdn.livelib.ru/cover/100/145404.jpg",
+      "rating": 4.4,
+      "reviews_count": 3180,
+      "pages": 384,
+      "publication_year": 2011,
+      "created_at": "2024-02-17T10:00:00Z",
+      "updated_at": "2024-02-17T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 26,
+    "fields": {
+      "title": "Портрет Дориана Грея",
+      "slug": "portret-doriana-greya",
+      "authors": [7],
+      "genres": [5],
+      "annotation": "Единственный роман Оскара Уайльда. Молодой человек продаёт душу ради вечной молодости, а его портрет стареет и берет на себя все грехи.",
+      "image_url": "https://cdn.livelib.ru/cover/100/130404.jpg",
+      "rating": 4.7,
+      "reviews_count": 19500,
+      "pages": 288,
+      "publication_year": 1890,
+      "created_at": "2024-02-18T10:00:00Z",
+      "updated_at": "2024-02-18T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 27,
+    "fields": {
+      "title": "Террор",
+      "slug": "terror",
+      "authors": [16],
+      "genres": [10, 11],
+      "annotation": "Исторический хоррор об экспедиции Джона Франклина на кораблях «Террор» и «Эребус». Их преследует нечто ужасное во льдах.",
+      "image_url": "https://cdn.livelib.ru/cover/100/195404.jpg",
+      "rating": 4.3,
+      "reviews_count": 4820,
+      "pages": 976,
+      "publication_year": 2007,
+      "created_at": "2024-02-19T10:00:00Z",
+      "updated_at": "2024-02-19T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 28,
+    "fields": {
+      "title": "Богатый папа, бедный папа",
+      "slug": "bogatyy-papa-bednyy-papa",
+      "authors": [21],
+      "genres": [12],
+      "annotation": "Классика финансовой литературы. Роберт Кийосаки учит, как думать богато и инвестировать, на примере двух отцов.",
+      "image_url": "https://cdn.livelib.ru/cover/100/220404.jpg",
+      "rating": 4.2,
+      "reviews_count": 15420,
+      "pages": 336,
+      "publication_year": 1997,
+      "created_at": "2024-02-20T10:00:00Z",
+      "updated_at": "2024-02-20T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 29,
+    "fields": {
+      "title": "Стив Джобс. Биография",
+      "slug": "steve-jobs-biografiya",
+      "authors": [18],
+      "genres": [13],
+      "annotation": "Официальная биография создателя Apple, написанная Уолтером Айзексоном. История гения, его успехов и провалов.",
+      "image_url": "https://cdn.livelib.ru/cover/100/240404.jpg",
+      "rating": 4.5,
+      "reviews_count": 9260,
+      "pages": 656,
+      "publication_year": 2011,
+      "created_at": "2024-02-21T10:00:00Z",
+      "updated_at": "2024-02-21T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 30,
+    "fields": {
+      "title": "Алые паруса",
+      "slug": "alye-parusa",
+      "authors": [1],
+      "genres": [2],
+      "annotation": "Феерия Александра Грина о вере в мечту. Ассоль ждёт корабль с алыми парусами, и её вера творит чудо.",
+      "image_url": "https://cdn.livelib.ru/cover/100/260404.jpg",
+      "rating": 4.8,
+      "reviews_count": 18300,
+      "pages": 160,
+      "publication_year": 1923,
+      "created_at": "2024-02-22T10:00:00Z",
+      "updated_at": "2024-02-22T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 31,
+    "fields": {
+      "title": "Трое в лодке, не считая собаки",
+      "slug": "troe-v-lodke-ne-schitaya-sobaki",
+      "authors": [5],
+      "genres": [1],
+      "annotation": "Юмористическая повесть о путешествии трёх друзей по Темзе. Полна смешных ситуаций и английского юмора.",
+      "image_url": "https://cdn.livelib.ru/cover/100/270404.jpg",
+      "rating": 4.6,
+      "reviews_count": 7400,
+      "pages": 256,
+      "publication_year": 1889,
+      "created_at": "2024-02-23T10:00:00Z",
+      "updated_at": "2024-02-23T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 32,
+    "fields": {
+      "title": "Мартин Иден",
+      "slug": "martin-iden",
+      "authors": [6],
+      "genres": [5],
+      "annotation": "Роман Джека Лондона о писателе-самородке, который проходит путь от простого моряка до знаменитого литератора.",
+      "image_url": "https://cdn.livelib.ru/cover/100/280404.jpg",
+      "rating": 4.7,
+      "reviews_count": 12400,
+      "pages": 448,
+      "publication_year": 1909,
+      "created_at": "2024-02-24T10:00:00Z",
+      "updated_at": "2024-02-24T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 33,
+    "fields": {
+      "title": "О дивный новый мир",
+      "slug": "o-divnyy-novyy-mir",
+      "authors": [9],
+      "genres": [7],
+      "annotation": "Антиутопия о генетически модифицированном обществе, где нет места любви и свободе. Люди делятся на касты и счастливы по-своему.",
+      "image_url": "https://cdn.livelib.ru/cover/100/290404.jpg",
+      "rating": 4.4,
+      "reviews_count": 13800,
+      "pages": 384,
+      "publication_year": 1932,
+      "created_at": "2024-02-25T10:00:00Z",
+      "updated_at": "2024-02-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 34,
+    "fields": {
+      "title": "Колыбель для кошки",
+      "slug": "kolybelnaya-dlya-koshki",
+      "authors": [9],
+      "genres": [7],
+      "annotation": "Чёрная сатира Курта Воннегута на науку и политику. Вымышленное вещество «лед-девять» грозит уничтожить всю воду на Земле.",
+      "image_url": "https://cdn.livelib.ru/cover/100/300404.jpg",
+      "rating": 4.3,
+      "reviews_count": 9800,
+      "pages": 336,
+      "publication_year": 1963,
+      "created_at": "2024-02-26T10:00:00Z",
+      "updated_at": "2024-02-26T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 35,
+    "fields": {
+      "title": "Под куполом",
+      "slug": "pod-kupolom",
+      "authors": [16],
+      "genres": [7, 11],
+      "annotation": "Невидимый купол отрезает небольшой американский городок от мира. Жители оказываются в ловушке, начинается борьба за власть и выживание.",
+      "image_url": "https://cdn.livelib.ru/cover/100/310404.jpg",
+      "rating": 4.1,
+      "reviews_count": 8450,
+      "pages": 1008,
+      "publication_year": 2009,
+      "created_at": "2024-02-27T10:00:00Z",
+      "updated_at": "2024-02-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 36,
+    "fields": {
+      "title": "Автостопом по Галактике",
+      "slug": "avtostopom-po-galaktike",
+      "authors": [4],
+      "genres": [7, 1],
+      "annotation": "Фантастический роман-комедия. Земля уничтожена, чтобы построить гиперпространственную магистраль. Герой путешествует по Галактике.",
+      "image_url": "https://cdn.livelib.ru/cover/100/320404.jpg",
+      "rating": 4.6,
+      "reviews_count": 15800,
+      "pages": 256,
+      "publication_year": 1979,
+      "created_at": "2024-02-28T10:00:00Z",
+      "updated_at": "2024-02-28T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 37,
+    "fields": {
+      "title": "Бойцовский клуб",
+      "slug": "boytsovskiy-klub",
+      "authors": [6],
+      "genres": [3, 11],
+      "annotation": "Культовый роман о современной культуре потребления. Безымянный герой создаёт подпольный клуб, где мужчины бьют друг друга, чтобы почувствовать себя живыми.",
+      "image_url": "https://cdn.livelib.ru/cover/100/330404.jpg",
+      "rating": 4.5,
+      "reviews_count": 21300,
+      "pages": 288,
+      "publication_year": 1996,
+      "created_at": "2024-03-01T10:00:00Z",
+      "updated_at": "2024-03-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 38,
+    "fields": {
+      "title": "Цветы для Элджернона",
+      "slug": "tsvety-dlya-eldzhernona",
+      "authors": [7],
+      "genres": [7],
+      "annotation": "Пронзительный научно-фантастический роман о людях, интеллекте и одиночестве. Умственно отсталый Чарли Гиллеспи участвует в эксперименте по улучшению интеллекта.",
+      "image_url": "https://cdn.livelib.ru/cover/100/340404.jpg",
+      "rating": 4.8,
+      "reviews_count": 27100,
+      "pages": 320,
+      "publication_year": 1966,
+      "created_at": "2024-03-02T10:00:00Z",
+      "updated_at": "2024-03-02T10:00:00Z"
+    }
   }
 ]
