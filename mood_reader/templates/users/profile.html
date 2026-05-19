@@ -139,9 +139,10 @@
                         <div class="history-item">
                             <div class="history-mood">
                                 <span class="history-emoji">
-                                    {% if 'спокойн' in search.mood|lower %}🍃
-                                    {% elif 'весел' in search.mood|lower %}😊
-                                    {% elif 'грустн' in search.mood|lower %}☁️
+                                    {% if 'calm' in search.mood|lower %}🍃
+                                    {% elif 'happy' in search.mood|lower %}😊
+                                    {% elif 'energetic' in search.mood|lower %}☀️
+                                    {% elif 'sad' in search.mood|lower %}☁️
                                     {% else %}📚
                                     {% endif %}
                                 </span>

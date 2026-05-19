@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
+
 {% block content %}
     <!-- Results Header -->
     <section class="results-header">
@@ -14,7 +15,7 @@
                 <h1 class="results-title">Книги под ваше настроение: <span>{{ mood_display }}</span></h1>
                 <span class="mood-badge" id="moodBadge"></span>
             </div>
-            <p class="results-count">Найдено <span id="booksCount">{{ books|length }}</span> книг</p>
+            <p class="results-count">Найдено <span>{{ books|length }}</span> книг</p>
         </div>
     </section>
 
@@ -27,48 +28,85 @@
                     <div class="filters-card">
                         <div class="filters-header">
                             <h3>Фильтры</h3>
-                            <button class="btn-reset" onclick="resetFilters()">Сбросить</button>
+                            <!-- Кнопка сброса (очищает все параметры, кроме mood) -->
+                            <a href="?mood={{ mood_display|urlencode }}" class="btn-reset">Сбросить</a>
                         </div>
 
-                        <div class="filter-group">
-                            <label class="filter-label">Жанр</label>
-                            <div class="filter-tags">
-                                <button class="filter-tag active" data-filter="genre" data-value="all">Все жанры</button>
-                                <button class="filter-tag" data-filter="genre" data-value="prose">Современная проза</button>
-                                <button class="filter-tag" data-filter="genre" data-value="romance">Роман</button>
-                                <button class="filter-tag" data-filter="genre" data-value="thriller">Триллер</button>
-                                <button class="filter-tag" data-filter="genre" data-value="fantasy">Фэнтези</button>
-                                <button class="filter-tag" data-filter="genre" data-value="scifi">Научная фантастика</button>
-                                <button class="filter-tag" data-filter="genre" data-value="classic">Классика</button>
-                                <button class="filter-tag" data-filter="genre" data-value="poetry">Поэзия</button>
-                                <button class="filter-tag" data-filter="genre" data-value="selfhelp">Саморазвитие</button>
+                        <!-- Форма для фильтров -->
+                        <form method="get" action="{% url 'books:results' %}" id="filterForm">
+                            <!-- Сохраняем основной параметр mood -->
+                            <input type="hidden" name="mood" value="{{ mood_display }}">
+                            
+                            <div class="filter-group">
+                                <label class="filter-label">Жанр</label>
+                                <div class="filter-tags">
+                                    <button type="submit" name="genre" value="" 
+                                            class="filter-tag {% if not current_genre %}active{% endif %}">
+                                        Все жанры
+                                    </button>
+                                    {% for genre in genres %}
+                                        <button type="submit" name="genre" value="{{ genre.slug }}"
+                                                class="filter-tag {% if current_genre == genre.slug %}active{% endif %}">
+                                            {{ genre.name }}
+                                        </button>
+                                    {% endfor %}
+                                </div>
                             </div>
-                        </div>
+                        </form>
 
+                        <!-- Фильтр по автору (отдельная форма) -->
                         <div class="filter-group">
                             <label class="filter-label">Автор</label>
                             <div class="input-wrapper">
-                                <input type="text" class="form-input" placeholder="Поиск по автору..." id="authorFilter">
+                                <form method="get" action="{% url 'books:results' %}" id="authorForm">
+                                    <input type="hidden" name="mood" value="{{ mood_display }}">
+                                    <input type="hidden" name="genre" value="{{ current_genre|default:'' }}">
+                                    <input type="hidden" name="rating" value="{{ current_rating|default:'' }}">
+                                    <input type="text" name="author" class="form-input" 
+                                           placeholder="Поиск по автору..." 
+                                           value="{{ current_author|default:'' }}" id="authorFilter">
+                                </form>
                             </div>
                         </div>
 
-                        <div class="filter-group">
-                            <label class="filter-label">Рейтинг</label>
-                            <div class="filter-tags">
-                                <button class="filter-tag active" data-filter="rating" data-value="all">Любой</button>
-                                <button class="filter-tag" data-filter="rating" data-value="4.5">4.5+</button>
-                                <button class="filter-tag" data-filter="rating" data-value="4.0">4.0+</button>
-                                <button class="filter-tag" data-filter="rating" data-value="3.5">3.5+</button>
+                        <!-- Фильтр по рейтингу (форма) -->
+                        <form method="get" action="{% url 'books:results' %}" id="ratingForm">
+                            <input type="hidden" name="mood" value="{{ mood_display }}">
+                            <input type="hidden" name="genre" value="{{ current_genre|default:'' }}">
+                            <input type="hidden" name="author" value="{{ current_author|default:'' }}">
+                            <div class="filter-group">
+                                <label class="filter-label">Рейтинг</label>
+                                <div class="filter-tags">
+                                    <button type="submit" name="rating" value="" 
+                                            class="filter-tag {% if not current_rating %}active{% endif %}">
+                                        Любой
+                                    </button>
+                                    <button type="submit" name="rating" value="4.5"
+                                            class="filter-tag {% if current_rating == 4.5 %}active{% endif %}">
+                                        4.5+
+                                    </button>
+                                    <button type="submit" name="rating" value="4.0"
+                                            class="filter-tag {% if current_rating == 4.0 %}active{% endif %}">
+                                        4.0+
+                                    </button>
+                                    <button type="submit" name="rating" value="3.5"
+                                            class="filter-tag {% if current_rating == 3.5 %}active{% endif %}">
+                                        3.5+
+                                    </button>
+                                </div>
                             </div>
-                        </div>
+                        </form>
                     </div>
                 </aside>
 
-                <!-- Books Grid -->
+                <!-- Books Grid (без изменений) -->
                 <div class="results-main">
                     <div class="books-grid" id="booksGrid">
                         {% for book in books %}
-                        <div class="book-card" data-book-id="{{ book.id }}" onclick="openBookModal({{ book.id }})">
+                        <div class="book-card" data-book-id="{{ book.id }}"
+                             data-genre="{{ book.genres.first.slug|default:'' }}"
+                             data-rating="{{ book.rating|default:0 }}"
+                             onclick="openBookModal({{ book.id }})">
                             <div class="book-cover">
                                 {% if book.image %}
                                     <img src="{{ book.image.url }}" alt="{{ book.title }}">
@@ -89,8 +127,7 @@
                                 <p class="book-author">{{ book.authors.all|join:", " }}</p>
                                 {% if book.rating %}
                                 <div class="book-rating">
-                                    <div class="stars">  <!-- здесь позже добавлю звёзды -->
-                                    </div>
+                                    <div class="stars"></div>
                                     <span class="rating-value">{{ book.rating }}</span>
                                     {% if book.reviews_count %}
                                     <span class="rating-count">({{ book.reviews_count }})</span>
@@ -112,26 +149,51 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <!-- Book Modal -->
+    <div class="modal" id="bookModal">
+        <div class="modal-overlay" onclick="closeBookModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeBookModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="modal-body">
+                <div class="modal-book-cover">
+                    <img id="modalBookCover" src="" alt="">
+                </div>
+                <div class="modal-book-info">
+                    <span class="modal-book-genre" id="modalBookGenre"></span>
+                    <h2 class="modal-book-title" id="modalBookTitle"></h2>
+                    <p class="modal-book-author" id="modalBookAuthor"></p>
+                    <div class="modal-book-rating" id="modalBookRating"></div>
+                    <div class="modal-book-meta">
+                        <span id="modalBookPages"></span>
+                        <span id="modalBookYear"></span>
+                    </div>
+                    <div class="modal-book-annotation">
+                        <h4>Аннотация</h4>
+                        <p id="modalBookAnnotation"></p>
+                    </div>
+                    <button id="modalFavoriteBtn" class="btn btn-primary btn-large">Добавить в избранное</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="{% static 'js/book-modal.js' %}"></script>
-
     <script>
-        
-
-        // Parse URL params
+        // Парсим параметры для отображения эмодзи настроения
         const urlParams = new URLSearchParams(window.location.search);
         const mood = urlParams.get('mood');
         const custom = urlParams.get('custom');
 
-        // Set mood label
         const moodLabels = {
             energetic: 'Бодрое',
             happy: 'Весёлое',
             calm: 'Спокойное',
             sad: 'Грустное'
         };
-
         const moodEmojis = {
             energetic: '☀️',
             happy: '😊',
@@ -146,61 +208,19 @@
             document.getElementById('moodLabel').textContent = '"' + custom + '"';
         }
 
-        
-        // Filter functionality
-        const filterTags = document.querySelectorAll('.filter-tag');
-        filterTags.forEach(tag => {
-            tag.addEventListener('click', function() {
-                const filterType = this.dataset.filter;
-                const filterValue = this.dataset.value;
-                
-                // Remove active from same filter type
-                document.querySelectorAll(`.filter-tag[data-filter="${filterType}"]`).forEach(t => t.classList.remove('active'));
-                this.classList.add('active');
-                
-                applyFilters();
+        // Автоотправка формы при вводе текста (поиск по автору)
+        const authorForm = document.getElementById('authorForm');
+        const authorInput = document.getElementById('authorFilter');
+        if (authorInput) {
+            authorInput.addEventListener('input', function() {
+                authorForm.submit();
             });
-        });
-
-        function applyFilters() {
-            const activeGenre = document.querySelector('.filter-tag[data-filter="genre"].active')?.dataset.value || 'all';
-            const activeRating = document.querySelector('.filter-tag[data-filter="rating"].active')?.dataset.value || 'all';
-            const authorFilter = document.getElementById('authorFilter').value.toLowerCase();
-            
-            const books = document.querySelectorAll('.book-card');
-            let visibleCount = 0;
-            
-            books.forEach(book => {
-                const genre = book.dataset.genre;
-                const rating = parseFloat(book.dataset.rating);
-                const author = book.querySelector('.book-author').textContent.toLowerCase();
-                
-                let show = true;
-                
-                if (activeGenre !== 'all' && genre !== activeGenre) show = false;
-                if (activeRating !== 'all' && rating < parseFloat(activeRating)) show = false;
-                if (authorFilter && !author.includes(authorFilter)) show = false;
-                
-                book.style.display = show ? 'block' : 'none';
-                if (show) visibleCount++;
-            });
-            
-            document.getElementById('booksCount').textContent = visibleCount;
         }
 
-        function resetFilters() {
-            document.querySelectorAll('.filter-tag').forEach(tag => tag.classList.remove('active'));
-            document.querySelectorAll('.filter-tag[data-value="all"]').forEach(tag => tag.classList.add('active'));
-            document.getElementById('authorFilter').value = '';
-            applyFilters();
-        }
-
-        document.getElementById('authorFilter').addEventListener('input', applyFilters);
-
-        // Close modal on Escape key
+        // Закрытие модалки по Escape
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
-                closeBookModal();
+                if (typeof closeBookModal === 'function') closeBookModal();
             }
         });
     </script>

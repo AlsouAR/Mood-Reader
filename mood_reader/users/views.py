@@ -86,6 +86,7 @@ def profile(request):
         'form': form,
         'user': request.user,
         'history': request,
+        'y_old': y_old,
     }
 
     return render(request, 'users/profile.html', context)

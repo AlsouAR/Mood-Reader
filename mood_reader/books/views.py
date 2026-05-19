@@ -1,15 +1,10 @@
 from django.shortcuts import render
-
-from books.models import Book
+from books.models import Book, Genre
 from books.nlp_utils import get_embedding, compute_cosine_similarities
 import numpy as np
-
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
-
 from django.views.decorators.http import require_POST
-from django.views.decorators.csrf import csrf_exempt
-from django.http import JsonResponse
 
 def results(request):
     mood = request.GET.get('mood', '')
@@ -23,9 +18,9 @@ def results(request):
     
     # Берём книги, у которых есть эмбеддинги
     books = list(Book.objects.filter(embedding__isnull=False)
-             .prefetch_related('authors', 'genres'))
+                 .prefetch_related('authors', 'genres'))
     if not books:
-        return render(request, 'books/results.html', {'books': [], 'mood': query_text, 'error': 'Нет книг с эмбеддингами'})
+        return render(request, 'books/results.html', {'books': [], 'mood_display': query_text})
     
     # Готовим матрицу эмбеддингов
     book_embeddings = [np.array(book.embedding) for book in books]
@@ -35,7 +30,7 @@ def results(request):
     
     # Сортируем книги по убыванию близости
     paired = sorted(zip(books, similarities), key=lambda x: x[1], reverse=True)
-    top_books = [p[0] for p in paired[:12]]
+    top_books = [p[0] for p in paired[:30]]
     
     # Сохраняем историю поиска (если пользователь авторизован)
     if request.user.is_authenticated:
@@ -43,12 +38,37 @@ def results(request):
         history = SearchHistory.objects.create(user=request.user, mood=query_text)
         history.recommended_books.add(*top_books)
     
+    genres = Genre.objects.all()
+    
+    # --- Фильтрация по параметрам ---
+    genre_slug = request.GET.get('genre', '')
+    author_query = request.GET.get('author', '').strip()
+    rating_min = request.GET.get('rating', '')
+    if rating_min:
+        try:
+            rating_min = float(rating_min)
+        except ValueError:
+            rating_min = None
+    
+    filtered_books = top_books
+    if genre_slug:
+        filtered_books = [b for b in filtered_books if b.genres.filter(slug=genre_slug).exists()]
+    if author_query:
+        filtered_books = [b for b in filtered_books if any(author_query.lower() in a.name.lower() for a in b.authors.all())]
+    if rating_min:
+        filtered_books = [b for b in filtered_books if b.rating and b.rating >= rating_min]
+    
+    # Формируем контекст
     context = {
         'title': 'Books',
         'content': 'Результаты поиска',
-        'books': top_books,
+        'books': filtered_books[:12],       # ← изменено: показываем отфильтрованные книги
         'mood_display': query_text,
-        'books_count': len(top_books)
+        'books_count': len(filtered_books),
+        'genres': genres,
+        'current_genre': genre_slug,
+        'current_rating': rating_min,
+        'current_author': author_query,
     }
     return render(request, 'books/results.html', context)
 

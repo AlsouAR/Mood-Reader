@@ -65,7 +65,7 @@ class Book(models.Model):
     pages = models.IntegerField(null=True, blank=True, verbose_name="Страниц")
     publication_year = models.IntegerField(null=True, blank=True, verbose_name="Год издания")
     
-    # Эмбеддинг аннотации (будет заполнен позже, после обработки NLP)
+    # Эмбеддинг аннотации 
     embedding = models.JSONField(null=True, blank=True, verbose_name="Эмбеддинг аннотации")
     
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата добавления")
