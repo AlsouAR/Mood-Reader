@@ -71,7 +71,7 @@ def profile(request):
         form = ProfileForm(data=request.POST, instance=request.user, files=request.FILES)
         if form.is_valid():
             form.save()
-            messages.success(request, " Ваши данные успешно обновлены")
+            messages.success(request, "Ваши данные успешно обновлены")
             return HttpResponseRedirect(reverse('users:profile'))
     else:
         form = ProfileForm(instance=request.user)
@@ -85,7 +85,7 @@ def profile(request):
         'content': 'Mood reader - Профиль',
         'form': form,
         'user': request.user,
-        'history': request,
+        'history': request.user.search_history.all(),
         'y_old': y_old,
     }
 
@@ -94,6 +94,6 @@ def profile(request):
 
 @login_required
 def logout(request):
-    # messages.success(request, "Вы вышли из аккаунта")
+    messages.success(request, "Вы вышли из аккаунта")
     auth.logout(request)
     return redirect(reverse('main:index'))

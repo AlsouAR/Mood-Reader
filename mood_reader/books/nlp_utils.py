@@ -32,7 +32,7 @@ def get_embedding(text: str) -> np.ndarray:
     with torch.no_grad():
         outputs = model(**inputs)
     
-    # Усреднение с учётом маски
+    # Усреднение токенов с учётом маски (игнорируем паддинги)
     attention_mask = inputs['attention_mask']
     token_embeddings = outputs.last_hidden_state
     masked = token_embeddings * attention_mask.unsqueeze(-1)
@@ -42,9 +42,14 @@ def get_embedding(text: str) -> np.ndarray:
     return mean_embedding.squeeze().numpy()
 
 def compute_cosine_similarities(query_emb: np.ndarray, book_embeddings: list) -> np.ndarray:
+    """
+    Принимает вектор запроса и список векторов книг.
+    Возвращает массив косинусной близости (от 0 до 1) для каждой книги.
+    """
     if not book_embeddings:
         return np.array([])
     from sklearn.metrics.pairwise import cosine_similarity
+    # Преобразуем в numpy-матрицу
     emb_matrix = np.array([emb if isinstance(emb, np.ndarray) else np.array(emb) for emb in book_embeddings])
     query_emb = query_emb.reshape(1, -1)
     return cosine_similarity(query_emb, emb_matrix)[0]

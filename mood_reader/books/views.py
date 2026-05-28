@@ -5,6 +5,8 @@ import numpy as np
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_POST
+from django.utils import timezone
+from datetime import timedelta
 
 def results(request):
     mood = request.GET.get('mood', '')
@@ -35,8 +37,16 @@ def results(request):
     # Сохраняем историю поиска (если пользователь авторизован)
     if request.user.is_authenticated:
         from users.models import SearchHistory
-        history = SearchHistory.objects.create(user=request.user, mood=query_text)
-        history.recommended_books.add(*top_books)
+        
+        # Проверяем, не было ли недавнего (менее 2 секунд назад) такого же запроса
+        last_search = SearchHistory.objects.filter(
+            user=request.user,
+            mood=query_text
+        ).order_by('-created_at').first()
+        
+        if not last_search or (timezone.now() - last_search.created_at) > timedelta(seconds=2):
+            history = SearchHistory.objects.create(user=request.user, mood=query_text)
+            history.recommended_books.add(*top_books)
     
     genres = Genre.objects.all()
     
@@ -58,11 +68,10 @@ def results(request):
     if rating_min:
         filtered_books = [b for b in filtered_books if b.rating and b.rating >= rating_min]
     
-    # Формируем контекст
     context = {
         'title': 'Books',
         'content': 'Результаты поиска',
-        'books': filtered_books[:12],       # ← изменено: показываем отфильтрованные книги
+        'books': filtered_books[:12], 
         'mood_display': query_text,
         'books_count': len(filtered_books),
         'genres': genres,

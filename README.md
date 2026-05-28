@@ -1,5 +1,6 @@
 # Mood-Reader
 Книжный Терапевт
+Веб-сервис рекомендаций книг на основе анализа настроения пользователей с использованием методов обработки естественного языка.
 ## Запуск приложения для разработки
 - `python -m venv venv` - создание виртуального окружения
 - `venv\Scripts\activate` - войти в виртуальное окружение
@@ -13,8 +14,10 @@
 
 - `python manage.py createsuperuser` - создание суперпользователя для джанго
 
-
+загрузка фикстур книг:
 - `python manage.py loaddata authors.json`
 - `python manage.py loaddata genres.json`
 - `python manage.py loaddata books.json`
- - загрузка фикстур книг
+
+
+`python manage.py compute_embeddings` - вычисление эмбеддингов

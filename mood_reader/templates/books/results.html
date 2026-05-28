@@ -99,7 +99,7 @@
                     </div>
                 </aside>
 
-                <!-- Books Grid (без изменений) -->
+                <!-- Books Grid  -->
                 <div class="results-main">
                     <div class="books-grid" id="booksGrid">
                         {% for book in books %}
@@ -113,7 +113,7 @@
                                 {% elif book.image_url %}
                                     <img src="{{ book.image_url }}" alt="{{ book.title }}">
                                 {% else %}
-                                    <div class="no-cover">Нет обложки</div>
+                                    <img src="{% static 'images/hero-bg.jpg' %}" alt="Обложка не доступна">
                                 {% endif %}
                                 <span class="book-genre">{{ book.genres.first.name|default:"Без жанра" }}</span>
                                 <button class="btn-favorite" data-book-id="{{ book.id }}" onclick="event.stopPropagation(); toggleFavorite({{ book.id }}, this)">
